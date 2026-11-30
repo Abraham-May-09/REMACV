@@ -6,7 +6,7 @@ import InstitucionesRed from '../components/InstitucionesRed.jsx';
 import useReveal from '../hooks/useReveal.js';
 import useScrollProgress from '../hooks/useScrollProgress.js';
 import usePageMeta from '../hooks/usePageMeta.js';
-import { MIEMBROS } from '../data/miembros.js';
+import { MIEMBROS, DIVISION_ESTUDIANTIL } from '../data/miembros.js';
 import { INSTITUCIONES } from '../data/instituciones.js';
 import '../styles/miembros.css';
 
@@ -17,22 +17,19 @@ function normaliza(s) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
-function iniciales(nombre, apellidos) {
-  const n = nombre.replace(apellidos, '').trim().split(/\s+/)[0] || '';
-  return ((n[0] || '') + (apellidos[0] || '')).toUpperCase();
-}
-
 const ROL = {
-  fundadora: 'Socia fundadora',
   comite: 'Comité ejecutivo',
 };
 
-const ORDENADOS = [...MIEMBROS].sort(
+const HONOR = MIEMBROS.filter((m) => m.rol === 'honor');
+
+// Directorio: todos los miembros salvo el Comité de honor (que va arriba).
+const ORDENADOS = MIEMBROS.filter((m) => m.rol !== 'honor').sort(
   (a, b) => collator.compare(a.apellidos, b.apellidos) || collator.compare(a.nombre, b.nombre)
 );
 
 // Opciones del filtro: solo instituciones con al menos una persona.
-const OPCIONES = [...new Set(ORDENADOS.map((m) => m.inst))]
+const OPCIONES = [...new Set(ORDENADOS.map((m) => m.inst).filter(Boolean))]
   .map((k) => ({ key: k, nombre: INSTITUCIONES[k].nombre }))
   .sort((a, b) => collator.compare(a.nombre, b.nombre));
 
@@ -64,11 +61,50 @@ export default function MiembrosRed() {
       <PageHeader
         crumb="Miembros de la red"
         title={<>Miembros <em>de la red.</em></>}
-        lede="Las personas que integran la REMACV, ordenadas por primer apellido."
+        lede="La División estudiantil, el Comité de honor y las personas que integran la REMACV."
       />
+
+      <section className="section-pad mr-bloque" id="division-estudiantil">
+        <div className="container">
+          <div className="mr-head reveal">
+            <span className="section-eyebrow">División estudiantil</span>
+            <h2 className="section-title">Líneas de la <em>División estudiantil.</em></h2>
+          </div>
+          <ol className="div-grid">
+            {DIVISION_ESTUDIANTIL.map((d, k) => (
+              <li className="div-card reveal" key={d}>
+                <span className="div-num">{String(k + 1).padStart(2, '0')}</span>
+                <h3>{d}</h3>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-pad mr-bloque mr-honor" id="comite-honor">
+        <div className="container">
+          <div className="mr-head reveal">
+            <span className="section-eyebrow">Comité de honor</span>
+            <h2 className="section-title">Comité <em>de honor.</em></h2>
+          </div>
+          <ul className="honor-grid">
+            {HONOR.map((m) => (
+              <li className="honor-card reveal" key={m.nombre}>
+                <span className="dir-rol">Socia fundadora</span>
+                <h3>{m.nombre}</h3>
+                <p className="dir-inst">{INSTITUCIONES[m.inst].nombre}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="section-pad directorio" id="directorio">
         <div className="container">
+          <div className="mr-head reveal">
+            <span className="section-eyebrow">Miembros</span>
+            <h2 className="section-title">Miembros <em>de la red.</em></h2>
+          </div>
           <div className="dir-tools reveal">
             <div className="field">
               <label htmlFor="dir-q">Buscar por nombre</label>
@@ -100,22 +136,15 @@ export default function MiembrosRed() {
           {lista.length > 0 ? (
             <ul className="dir-grid">
               {lista.map((m) => {
-                const i = INSTITUCIONES[m.inst];
+                const i = m.inst ? INSTITUCIONES[m.inst] : null;
                 return (
                   <li className="dir-card" key={m.nombre}>
-                    <div className={`dir-foto ${m.foto ? '' : 'sin-foto'}`.trim()}>
-                      {m.foto ? (
-                        <img src={m.foto} alt={m.nombre} loading="lazy" />
-                      ) : (
-                        <span aria-hidden="true">{iniciales(m.nombre, m.apellidos)}</span>
-                      )}
-                    </div>
                     <div className="dir-head">
-                      <span className="dir-sig">{i.sigla}</span>
-                      {m.rol && <span className="dir-rol">{ROL[m.rol]}</span>}
+                      {i && <span className="dir-sig">{i.sigla}</span>}
+                      {ROL[m.rol] && <span className="dir-rol">{ROL[m.rol]}</span>}
                     </div>
                     <h3>{m.nombre}</h3>
-                    <p className="dir-inst">{i.nombre}</p>
+                    {i && <p className="dir-inst">{i.nombre}</p>}
                   </li>
                 );
               })}

@@ -1008,9 +1008,9 @@
   /* Miembros: tarjetas de retrato a 4 columnas (mismo estilo que fundadoras, más compacto) */
   .members-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
-    max-width: 980px;
+    max-width: 780px;
     margin: 0 auto;
   }
   .member {
@@ -1091,6 +1091,12 @@
         #e3dfd3 8px 16px);
   }
   .member-photo-empty::after { display: none; }
+  .member-initials {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--sans); font-weight: 800; font-size: 40px; letter-spacing: .04em;
+    color: var(--forest, #134d33);
+  }
 
   .member-body {
     padding: 14px 14px 16px;

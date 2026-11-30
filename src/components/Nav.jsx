@@ -5,11 +5,11 @@ import '../styles/nav.css';
 /**
  * Menú principal — el mismo en todas las páginas.
  * - Transparente sobre el hero, sólido al pasar 30px de scroll.
- * - Escritorio: «Integrantes» despliega Socias fundadoras / Comité / Miembros.
+ * - Escritorio: «Integrantes» despliega Comité de honor / Comité ejecutivo / Miembros.
  * - Móvil (≤1024px): botón de menú que abre un panel con todas las opciones.
  */
 const INTEGRANTES = [
-  { to: '/#fundadoras', label: 'Socias fundadoras' },
+  { to: '/#fundadoras', label: 'Comité de honor' },
   { to: '/#comite-ejecutivo', label: 'Comité ejecutivo' },
   { to: '/miembros', label: 'Miembros de la red' },
 ];
