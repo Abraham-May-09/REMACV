@@ -245,6 +245,7 @@
     max-width: 1100px; margin: 0 auto;
     text-wrap: balance;
   }
+  .hero-topics .t { white-space: nowrap; }
   .hero-topics .sep {
     color: var(--leaf); margin: 0 .35em; font-weight: 400;
     font-style: normal;

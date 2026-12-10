@@ -98,7 +98,7 @@ export default function PublicacionDetalle() {
                 <div className="pub-acciones">
                   {p.externo && (
                     <a href={p.externo} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
-                      {p.tipo === 'investigacion' ? 'Leer en la revista' : 'Ir al recurso'} <span className="arrow">↗</span>
+                      {p.boton || (p.tipo === 'investigacion' ? 'Leer en la revista' : 'Ir al recurso')} <span className="arrow">↗</span>
                     </a>
                   )}
                   {p.autores && p.revista && (

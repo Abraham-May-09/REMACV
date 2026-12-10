@@ -1,9 +1,9 @@
 // ============================================================
-// Eventos de la REMACV — trayectoria 2011–2019.
+// Eventos de la REMACV — trayectoria 2011–2025.
 //
 // inicio / fin: fechas ISO (fin opcional). Si solo se conoce el mes,
 //   usa el día 1 y pon `soloMes: true`.
-// tipo: 'conferencia' | 'congreso' | 'seminario' | 'webinar' | 'ponencia'
+// tipo: 'conferencia' | 'congreso' | 'seminario' | 'taller' | 'webinar' | 'ponencia'
 // organiza: true si la REMACV lo organizó o coorganizó.
 // imagen: cartel o imagen del evento (null = portada con la marca).
 // publicacion: slug en /publicaciones con el anuncio completo (opcional).
@@ -15,11 +15,42 @@ export const TIPOS_EVENTO = {
   conferencia: 'Conferencia',
   congreso: 'Congreso',
   seminario: 'Seminario',
+  taller: 'Taller',
   webinar: 'Webinars',
   ponencia: 'Ponencia',
 };
 
 export const EVENTOS = [
+  {
+    id: 'cilca-2025',
+    tipo: 'conferencia',
+    titulo: 'CILCA 2025',
+    subtitulo: 'XI Conferencia Internacional de Análisis de Ciclo de Vida en Latinoamérica',
+    inicio: '2025-04-07',
+    fin: '2025-04-11',
+    lugar: 'Ciudad de México',
+    descripcion:
+      'Con el tema «Análisis de Ciclo de Vida como base de la economía circular: producción, consumo y sociedades más sustentables», con la participación del Instituto de Ingeniería de la UNAM, CADIS, la REMACV y la Red Iberoamericana de Ciclo de Vida.',
+    imagen: '/assets/events/cilca-2025.jpg',
+    ajuste: 'cover',
+    organiza: true,
+    sitio: 'https://www.cilca2025.mx/',
+    publicacion: 'memorias-cilca-2025',
+  },
+  {
+    id: 'taller-risec-2023',
+    tipo: 'taller',
+    titulo: 'Taller RISEC',
+    subtitulo: 'Taller de conformación de la Red Internacional para la Sostenibilidad en la Economía Circular',
+    inicio: '2023-10-30',
+    fin: '2023-10-31',
+    lugar: 'Instituto de Ingeniería, UNAM · Ciudad de México',
+    descripcion:
+      'Sentó las bases de la RISEC: academia, gobierno y empresas trabajaron en su misión, visión, objetivos y estructura para incluir la sostenibilidad en la economía circular.',
+    imagen: '/assets/events/taller-risec-2023.png',
+    ajuste: 'contain',
+    sitio: 'https://www.iingen.unam.mx/es-mx/AlmacenDigital/Gaceta/Gaceta_noviembre_diciembre_2023/Paginas/Taller-de-conformacion-de-la-RISEC.aspx',
+  },
   {
     id: 'amica-gin-2019',
     tipo: 'congreso',
