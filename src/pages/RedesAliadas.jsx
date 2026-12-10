@@ -175,8 +175,8 @@ const REGIONS = [
       },
       {
         href: 'https://rediberoamericanacv.net/redes-asociadas-y-directorio/',
-        mono: ['ES', 'LCA'],
-        alt: 'esLCA',
+        logo: '/assets/logos/eslca.png', // copiado del directorio de la RICV (solo en el servidor)
+        alt: 'esLCA · Red Española de ACV',
         sig: 'esLCA',
         pais: 'España',
         h3: 'Red Española de Análisis de Ciclo de Vida',
