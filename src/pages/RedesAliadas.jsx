@@ -7,7 +7,7 @@ import usePageMeta from '../hooks/usePageMeta.js';
 import '../styles/redes.css';
 
 // ============================================================
-// Redes aliadas — datos (5 regiones, 12 redes)
+// Redes aliadas — datos (5 regiones, 19 redes)
 // ============================================================
 const REGIONS = [
   {
@@ -78,10 +78,10 @@ const REGIONS = [
   {
     id: 'latinoamerica',
     num: '03',
-    nav: 'Latinoamérica',
+    nav: 'Redes nacionales',
     title: 'Redes hermanas en',
-    titleEm: 'Latinoamérica',
-    count: '4 redes nacionales',
+    titleEm: 'Iberoamérica',
+    count: '11 redes nacionales',
     redes: [
       {
         href: 'http://redacvchile.wixsite.com/acvchile',
@@ -93,15 +93,6 @@ const REGIONS = [
         desc: 'Comunidad chilena que articula academia, gobierno y empresa en torno al ACV y la sostenibilidad nacional.',
       },
       {
-        href: 'http://red.pucp.edu.pe/ciclodevida/',
-        logo: '/assets/logos/red-peruana.png',
-        alt: 'Red Peruana de Ciclo de Vida',
-        sig: 'REC PE',
-        pais: 'Perú',
-        h3: 'Red Peruana de Ciclo de Vida y Ecología Industrial',
-        desc: 'Iniciativa peruana coordinada desde la PUCP, integra investigación e industria con enfoque de ciclo de vida.',
-      },
-      {
         href: 'https://cnaranjo4.wixsite.com/redcolombianaacv',
         logo: '/assets/logos/red-colombiana.avif',
         alt: 'Red Colombiana de Ciclo de Vida',
@@ -111,13 +102,85 @@ const REGIONS = [
         desc: 'Articula a la comunidad colombiana de ACV: universidades, centros de investigación, consultoría y sector público.',
       },
       {
-        href: 'http://www.alcalacr.org/',
-        logo: '/assets/logos/alcala.svg',
-        alt: 'AlCALA',
-        sig: 'AlCALA',
-        pais: 'Centroamérica',
-        h3: 'Alianza Centroamericana de ACV',
-        desc: 'Red regional centroamericana enfocada en construir capacidades locales para el Análisis de Ciclo de Vida.',
+        href: 'http://red.pucp.edu.pe/ciclodevida/',
+        logo: '/assets/logos/red-peruana.png',
+        alt: 'Red Peruana de Ciclo de Vida',
+        sig: 'REC PE',
+        pais: 'Perú',
+        h3: 'Red Peruana de Ciclo de Vida y Ecología Industrial',
+        desc: 'Iniciativa peruana coordinada desde la PUCP, integra investigación e industria con enfoque de ciclo de vida.',
+      },
+      {
+        href: 'https://rediberoamericanacv.net/redes-asociadas-y-directorio/',
+        mono: ['CR', 'ACV'],
+        alt: 'Red Costarricense de Análisis de Ciclo de Vida',
+        sig: 'ACV CR',
+        pais: 'Costa Rica',
+        h3: 'Red Costarricense de Análisis de Ciclo de Vida',
+        desc: 'Red nacional de ACV de Costa Rica, representada ante la Red Iberoamericana desde la Escuela de Ingeniería Industrial de la Universidad de Costa Rica.',
+      },
+      {
+        href: 'https://rediberoamericanacv.net/redes-asociadas-y-directorio/',
+        mono: ['BR', 'ACV'],
+        alt: 'Asociación Brasileña de ACV · Ibict',
+        sig: 'ACV BR',
+        pais: 'Brasil',
+        h3: 'Asociación Brasileña de ACV · Ibict',
+        desc: 'Comunidad brasileña de ACV, representada ante la Red Iberoamericana por la Asociación Brasileña de ACV y el Ibict.',
+      },
+      {
+        href: 'https://rediberoamericanacv.net/redes-asociadas-y-directorio/',
+        mono: ['GT', 'ACV'],
+        alt: 'Red Guatemalteca de ACV',
+        sig: 'ACV GT',
+        pais: 'Guatemala',
+        h3: 'Red Guatemalteca de ACV',
+        desc: 'Red nacional de ACV de Guatemala, representada por el Centro de Estudios para la Sostenibilidad Ambiental (CESA).',
+      },
+      {
+        href: 'https://rediberoamericanacv.net/redes-asociadas-y-directorio/',
+        mono: ['EC', 'ACV'],
+        alt: 'Red Ecuatoriana de ACV y Economía Circular',
+        sig: 'ACV EC',
+        pais: 'Ecuador',
+        h3: 'Red Ecuatoriana de ACV y Economía Circular',
+        desc: 'Red nacional que vincula el Análisis de Ciclo de Vida con la economía circular en Ecuador.',
+      },
+      {
+        href: 'https://rediberoamericanacv.net/redes-asociadas-y-directorio/',
+        mono: ['CU', 'ACV'],
+        alt: 'Red Cubana de Análisis de Ciclo de Vida',
+        sig: 'ACV CU',
+        pais: 'Cuba',
+        h3: 'Red Cubana de Análisis de Ciclo de Vida',
+        desc: 'Red nacional de ACV de Cuba, integrante de la Red Iberoamericana de Ciclo de Vida.',
+      },
+      {
+        href: 'https://rediberoamericanacv.net/redes-asociadas-y-directorio/',
+        mono: ['DO', 'ACV'],
+        alt: 'Red Dominicana de ACV',
+        sig: 'ACV DO',
+        pais: 'R. Dominicana',
+        h3: 'Red Dominicana de ACV',
+        desc: 'Red nacional de ACV de República Dominicana, integrante de la Red Iberoamericana de Ciclo de Vida.',
+      },
+      {
+        href: 'https://rediberoamericanacv.net/redes-asociadas-y-directorio/',
+        mono: ['UY', 'ACV'],
+        alt: 'Red Uruguaya de ACV',
+        sig: 'ACV UY',
+        pais: 'Uruguay',
+        h3: 'Red Uruguaya de ACV',
+        desc: 'Red nacional de ACV de Uruguay, integrante de la Red Iberoamericana de Ciclo de Vida.',
+      },
+      {
+        href: 'https://rediberoamericanacv.net/redes-asociadas-y-directorio/',
+        mono: ['ES', 'LCA'],
+        alt: 'esLCA',
+        sig: 'esLCA',
+        pais: 'España',
+        h3: 'Red Española de Análisis de Ciclo de Vida',
+        desc: 'Red española de ACV, vinculada a la Asociación Española de Análisis del Ciclo de Vida.',
       },
     ],
   },
