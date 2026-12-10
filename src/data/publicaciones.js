@@ -5,6 +5,7 @@
 // destacado: true para mostrarla grande al inicio del listado
 // autores, revista, doi: datos de citación (opcionales)
 // ajuste: 'contain' para mostrar la imagen completa en la tarjeta (carteles anchos)
+// boton: texto del botón del enlace externo (opcional)
 // html: cuerpo del artículo (HTML simple: p, ul, li, strong, em, a, h2-h4)
 // Para agregar una publicación nueva, copia un bloque y cambia los datos.
 // ============================================================
@@ -18,9 +19,25 @@ export const TIPOS = {
 
 export const PUBLICACIONES = [
   {
+    slug: 'memorias-cilca-2025',
+    tipo: 'recurso',
+    destacado: true,
+    titulo: 'Memorias de CILCA 2025 · Descarga gratuita',
+    fecha: '2025-04-07',
+    resumen:
+      'Libro de memorias de la XI Conferencia Internacional de Análisis de Ciclo de Vida en Latinoamérica. Se puede descargar gratis en PDF.',
+    imagen: '/assets/events/cilca-2025.jpg',
+    ajuste: 'cover',
+    externo: 'https://www.iingen.unam.mx/es-mx/Difusion/PublishingImages/Paginas/07042025CILCA-2025/MemoriasCILCA2025.pdf',
+    boton: 'Descargar gratis (PDF)',
+    html: `
+<p>Ya está disponible el libro de memorias de <strong>CILCA 2025</strong>, la XI Conferencia Internacional de Análisis de Ciclo de Vida en Latinoamérica, celebrada del 7 al 11 de abril de 2025 en la Ciudad de México.</p>
+<p>La conferencia tuvo como tema «Análisis de Ciclo de Vida como base de la economía circular: producción, consumo y sociedades más sustentables».</p>
+<p><strong>La descarga es gratuita:</strong> <a href="https://www.iingen.unam.mx/es-mx/Difusion/PublishingImages/Paginas/07042025CILCA-2025/MemoriasCILCA2025.pdf">descarga aquí el PDF de las memorias</a>.</p>`,
+  },
+  {
     slug: 'lca-in-mexico-ijlca-2015',
     tipo: 'investigacion',
-    destacado: true,
     titulo: 'Life cycle assessment in Mexico: overview of development and implementation',
     autores: 'Leonor Patricia Güereca, Ricardo Ochoa Sosa, Haley E. Gilbert, Nydia Suppen Reynaga',
     revista: 'The International Journal of Life Cycle Assessment, 20, 311–317 (2015)',
@@ -126,7 +143,7 @@ export const PUBLICACIONES = [
     html: `
 <p><strong>VIII Conferencia Internacional de Análisis de Ciclo de Vida en Latinoamérica.</strong></p>
 <p>CILCA es un evento bianual que se lleva a cabo en diferentes países de América Latina y convoca a expertos e interesados de todo el mundo. La primera conferencia de CILCA se llevó a cabo en 2005, precisamente en San José de Costa Rica, y desde allí ha seguido un exitoso viaje que incluye Sao Paulo (Brasil) en 2007, Pucón (Chile) en 2009, Coatzacoalcos (México) en 2011, Mendoza (Argentina) en 2013, Lima (Perú) en 2015 y Medellín (Colombia) en 2017, programada a regresar nuevamente a Costa Rica para julio de 2019.</p>
-<p>Fecha límite de recepción de resúmenes para ponencias/pósters: <strong><a href="http://conftool.alcalacr.org/">30 de noviembre de 2018</a></strong></p>
+<p>Fecha límite de recepción de resúmenes para ponencias/pósters: <strong>30 de noviembre de 2018</strong></p>
 <p>Más información: <a href="https://www.cilca2019.org/">cilca2019.org</a></p>`,
   },
   {
