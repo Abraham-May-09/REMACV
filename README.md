@@ -5,8 +5,6 @@
   <img src=".github/readme/remacv-logo.png" alt="Logo de la Red Mexicana de Análisis de Ciclo de Vida" width="420">
 </picture>
 
-# REMACV
-
 **Sitio web oficial de la Red Mexicana de Análisis de Ciclo de Vida: eventos, publicaciones, miembros y redes aliadas, con formularios de boletín y membresía.**
 
 [![Sitio web](https://img.shields.io/badge/sitio-remacv.mx-1B5E20?style=for-the-badge&logo=googlechrome&logoColor=white)](https://remacv.mx)
